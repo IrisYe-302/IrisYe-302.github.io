@@ -1,0 +1,6 @@
+Tool: built-in image_gen
+Original: tether-urdf-original.png
+Output: tether-urdf-enhanced.png
+AI-enhanced presentation render; consult the original URDF for exact mechanical geometry.
+
+Enhance this exact Tether robotic arm URDF render for an engineering portfolio. Edit target is the supplied image. Increase resolution and edge clarity, reduce aliasing, and subtly improve even lighting so the existing mechanical details are readable. Preserve the exact silhouette, pose, camera angle, link lengths, joints, perforated silver metal links, blue motor housings, gold end part, and all existing component placement. Do not redesign or add mechanical details. Keep the complete arm uncropped with modest padding, portrait framing. Transparent background with real alpha, no shadow backdrop, no text, no decorative outline. Faithful clean CAD render, not a stylized reinterpretation.

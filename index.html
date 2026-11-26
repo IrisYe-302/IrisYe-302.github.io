@@ -1,163 +1,628 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Iris Ye</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
-    :root {
-      --cream: #F7F4EE;
-      --ink: #1A1814;
-      --ink-muted: #6B6660;
-      --accent: #C9A96E;
-      --border: rgba(26,24,20,0.12);
-    }
- 
-    body {
-      background-color: var(--cream);
-      color: var(--ink);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 1.5rem 4rem;
-    }
- 
-    header {
-      width: 100%;
-      max-width: 1000px;
-      padding: 3.5rem 0 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      border-bottom: 0.5px solid var(--border);
-      margin-bottom: 3rem;
-    }
- 
-    .eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
- 
-    h1 {
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      font-weight: 300;
-      letter-spacing: -0.01em;
-      line-height: 1.05;
-      color: var(--ink);
-    }
- 
-    h1 em {
-      font-style: italic;
-      font-weight: 300;
-    }
- 
-    .subtitle {
-      margin-top: 0.75rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 300;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-    }
- 
-    .presentation-wrapper {
-      width: 100%;
-      max-width: 1000px;
-      position: relative;
-    }
- 
-    .frame-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
- 
-    .frame-label::after {
-      content: '';
-      flex: 1;
-      height: 0.5px;
-      background: var(--border);
-    }
- 
-    .iframe-container {
-      width: 100%;
-      aspect-ratio: 960 / 569;
-      border: 0.5px solid var(--border);
-      background: #fff;
-      overflow: hidden;
-      box-shadow: 0 2px 40px rgba(26,24,20,0.06), 0 1px 4px rgba(26,24,20,0.04);
-    }
- 
-    .iframe-container iframe {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border: none;
-    }
- 
-    footer {
-      width: 100%;
-      max-width: 1000px;
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 0.5px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
- 
-    footer span {
-      font-family: 'DM Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-    }
- 
-    .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3v3: Iris's restaurant-themed engineering portfolio, serving hardware projects like menu specials.">
+    <title>Iris Ye | Engineering Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .banner-text {
+            min-width: 0;
+        }
+
+        .heading .label {
+            color: var(--tomato-dark);
+        }
+
+        .banner .button {
+            background-color: var(--matcha-light);
+            color: var(--forest-dark);
+            border-color: #66764f;
+            box-shadow: 0 0 0 2px var(--white);
+        }
+
+        .banner .button:hover {
+            background-color: var(--matcha-hover);
+        }
+
+        .specials {
+            padding-top: var(--space-7);
+            padding-bottom: var(--space-7);
+        }
+
+        .heading {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            width: 66%;
+            gap: var(--space-5);
+            align-items: end;
+            margin-bottom: var(--space-6);
+        }
+
+        .heading h2 {
+            margin-bottom: 0;
+            color: var(--forest-dark);
+            font-size: clamp(3rem, 7vw, 6rem);
+            letter-spacing: -0.045em;
+            text-shadow: 0 0 1rem var(--cream), 0 0 1rem var(--cream);
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            padding-top: 3rem;
+        }
+
+        .card {
+            flex: 1 1 0;
+            min-width: 0;
+            position: relative;
+            overflow: visible;
+            border: 3px solid var(--coffee);
+            border-radius: var(--radius-medium);
+            box-shadow: var(--shadow);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .card:hover {
+            transform: translateY(-0.4rem);
+            box-shadow: 0 1.6rem 3.5rem rgba(40, 37, 31, 0.2);
+        }
+
+        .green {
+            background: var(--sage);
+        }
+
+        .red {
+            background: #e9a59d;
+        }
+
+        .yellow {
+            background: var(--gold-light);
+        }
+
+        .card-image {
+            position: relative;
+            z-index: 2;
+            display: block;
+            aspect-ratio: 4 / 3;
+            overflow: visible;
+            background: transparent;
+        }
+
+        .card-image img {
+            /* Keep image margins and intrinsic sizes out of the pocket's layout. */
+            position: absolute;
+            left: 0;
+            top: 10rem;
+            width: 116%;
+            max-width: none;
+            height: 145%;
+            margin-top: -25%;
+            margin-left: -8%;
+            object-fit: contain;
+            object-position: center bottom;
+            filter: drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white)
+                drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white)
+                drop-shadow(0 8px 6px rgba(40, 25, 15, 0.25));
+        }
+
+        .green .card-image img {
+            width: 125%;
+            height: 160%;
+            margin-top: -30%;
+            margin-left: -12.5%;
+            object-position: center bottom;
+        }
+
+        .yellow .card-image img {
+            width: 175%;
+            height: 140%;
+            margin-top: -15%;
+            margin-left: -37.5%;
+            object-position: center bottom;
+        }
+
+        .card:hover .card-image img {
+            filter: drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white)
+                drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white)
+                drop-shadow(0 8px 6px rgba(40, 25, 15, 0.25))
+                saturate(1.08) contrast(1.03);
+        }
+
+        .card-body {
+            position: relative;
+            z-index: 3;
+            padding: var(--space-4);
+            border-top: 3px solid var(--coffee);
+            border-radius: 0 0 var(--radius-medium) var(--radius-medium);
+            background: inherit;
+            /* a little shadow above the lip... makes it feel like a pocket */
+            box-shadow: 0 -8px 12px -6px rgba(40, 25, 15, 0.3);
+        }
+
+        .card .label {
+            margin-bottom: 0.45rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            margin-bottom: var(--space-3);
+            font-size: clamp(1.7rem, 2.5vw, 2.35rem);
+        }
+
+        .description {
+            min-height: 4.8rem;
+            margin-bottom: var(--space-4);
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--space-6);
+        }
+
+        .about {
+            position: relative;
+            overflow: hidden;
+            background: var(--tomato);
+            color: var(--cream-light);
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+
+            gap: 16px;
+            align-items: center;
+            min-height: 38rem;
+            padding-top: var(--space-7);
+            padding-bottom: var(--space-7);
+        }
+
+        .chef {
+            position: relative;
+            top: 32px;
+        }
+
+        .about-title {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 7vw, 6.75rem);
+            font-weight: 800;
+            letter-spacing: -0.07em;
+            line-height: 0.86;
+            word-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .chef-text {
+            position: relative;
+            top: -24px;
+        }
+
+        .headshot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 260px;
+            max-width: 100%;
+            aspect-ratio: 1;
+            margin: 0;
+
+            overflow: hidden;
+            border: 4px solid var(--white);
+            border-radius: 50%;
+            background: var(--cream);
+            color: var(--coffee);
+            text-align: center;
+        }
+
+        .headshot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (min-width: 769px) {
+            .about-title {
+                padding-left: 32px;
+            }
+
+            .headshot {
+                position: relative;
+                left: -24px;
+            }
+        }
+
+        .hat {
+            position: absolute;
+            width: 180px;
+            top: -208px;
+            left: 40px;
+            pointer-events: none;
+        }
+
+        .hat img {
+            width: 100%;
+            height: auto;
+            transform: rotate(-12deg);
+            filter: sepia(0.3) saturate(0.85) drop-shadow(3px 0 0 var(--white))
+                drop-shadow(-3px 0 0 var(--white))
+                drop-shadow(0 3px 0 var(--white))
+                drop-shadow(0 -3px 0 var(--white))
+                drop-shadow(0 8px 6px rgba(40, 25, 15, 0.25));
+        }
+
+        @media (max-width: 768px) {
+            .hat {
+                position: relative;
+                top: -64px;
+                left: 0;
+                width: 100px;
+            }
+        }
+
+        .about-card {
+            position: relative;
+            z-index: 2;
+            max-width: 36rem;
+            padding: var(--space-6);
+            border-radius: var(--radius-large);
+            background: var(--cream-light);
+            color: var(--forest-dark);
+            border: 2px solid var(--coffee);
+            box-shadow: 0 0 0 2px var(--white), var(--shadow);
+            transform: rotate(1deg);
+        }
+
+        .about-card h2 {
+            font-size: clamp(2.4rem, 4.8vw, 4.25rem);
+            letter-spacing: -0.04em;
+        }
+
+        @media (max-width: 896px) {
+            .card {
+                flex-basis: 45%;
+            }
+
+            .green {
+                flex-basis: 100%;
+                display: flex;
+
+            }
+
+            .about-content {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .heading,
+            .about-content {
+                flex-direction: column;
+            }
+
+            .heading {
+                width: 100%;
+                gap: var(--space-4);
+            }
+
+            .cards {
+                flex-direction: column;
+                width: 100%;
+                row-gap: 112px;
+                padding-top: 64px;
+            }
+
+            .card-image img {
+                top: 48px;
+                width: 108%;
+                height: 130%;
+                margin-top: -15%;
+                margin-left: -4%;
+            }
+
+            .green .card-image img,
+            .yellow .card-image img {
+                width: 118%;
+                height: 145%;
+                margin-top: -22.5%;
+                margin-left: -9%;
+            }
+
+            .green .card-image img {
+                top: 80px;
+            }
+
+            .yellow .card-image img {
+                top: 112px;
+            }
+
+            .green {
+                flex-basis: auto;
+                display: block;
+            }
+
+            .description {
+                min-height: 0;
+            }
+
+            .about-content {
+                min-height: auto;
+                gap: 24px;
+            }
+
+            .about-title {
+                font-size: clamp(4rem, 17vw, 6rem);
+            }
+
+            .chef {
+                top: 0;
+                align-self: center;
+            }
+
+            .headshot {
+                width: 220px;
+                align-self: center;
+            }
+
+            .about-card {
+                padding: var(--space-5);
+                transform: none;
+            }
+        }
+
+        @media (max-width: 448px) {
+            .cards {
+                row-gap: 64px;
+                padding-top: 32px;
+            }
+        }
+        /* flex shares the row between the title, photo, and intro card */
+        .about-content > .chef {
+            flex: 0.95 1 0;
+            min-width: 0;
+        }
+        .headshot-column {
+            flex: 0.7 1 0;
+            min-width: 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .about-content > .rellax {
+            flex: 1.35 1 0;
+            min-width: 0;
+        }
+        @media (min-width: 769px) and (max-width: 896px) {
+            .green > .card-image,
+            .green > .card-body {
+                flex: 1;
+                min-width: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            .heading {
+                align-items: stretch;
+            }
+            .card,
+            .about-content > .chef,
+            .headshot-column,
+            .about-content > .rellax {
+                flex: auto;
+            }
+            .headshot-column {
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
- 
-  <header>
-    <h1>Iris Ye</h1>
-    <p class="eyebrow">Electrical and Computer Engineering &ensp;·&ensp;Portfolio</p>
-  </header>
- 
-  <div class="presentation-wrapper">
-    <div class="iframe-container">
-      <iframe
-        src="https://docs.google.com/presentation/d/e/2PACX-1vTkuXNCvJ8k3UwT8WSekCqRo5vt2I9vHaiUfvMmJxlnGPKD973FOCe_tr2S1ChHQos4hY_sQCihzk_N/pubembed?start=false&loop=false&delayms=3000"
-        allowfullscreen
-        mozallowfullscreen
-        webkitallowfullscreen>
-      </iframe>
-    </div>
-  </div>
- 
-  <footer>
-  </footer>
- 
+    <!-- Fixed decorative layer... navbar is stacked above it. -->
+    <img
+        class="awning"
+        src="img/decor/watercolor-cafe-awning.png"
+        alt="awning"
+        width="2172"
+        height="724"
+    >
+
+    <header class="header">
+        <a class="brand" href="index.html">
+            <div class="logo">3v3</div>
+            <div class="tagline">Hardware, freshly made</div>
+        </a>
+
+        <div class="menu">
+            <input class="menu-toggle" type="checkbox" id="navbar-toggle">
+            <label class="menu-button" for="navbar-toggle" title="Toggle navigation"></label>
+            <!-- Plain navigation links, like the lab and assignment navbars. -->
+            <div id="navbar">
+                <a id="current" href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About the Chef</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="banner">
+            <img
+                class="banner-photo"
+                src="img/InnovateLA10182026-70.JPEG"
+                alt="WattWise Prototype"
+                width="2048"
+                height="1366"
+            >
+            <div class="shade"></div>
+
+            <div class="banner-content container">
+                <div class="banner-text">
+                <p class="label">Welcome in — the bench is open</p>
+                <h1 id="intro-title">Engineering,<br><em>served fresh.</em></h1>
+                <p class="intro">
+                    Hi, I'm Iris, an Electrical and Computer Engineering student building from sketch to system.
+                    Pull up a chair and browse the specials~
+                </p>
+                <a class="button" href="#specials">See today's specials ↓</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="specials container" id="specials">
+            <div class="heading">
+                <div>
+                    <p class="label">From the workbench</p>
+                    <h2 id="specials-title">Today's Specials</h2>
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="card red">
+                    <a class="card-image" href="menu.html#rangefinder">
+                        <img
+                            class="rellax"
+                            data-rellax-speed="1.2"
+                            data-rellax-xs-speed="0.6"
+                            data-rellax-mobile-speed="0.6"
+                            src="img/processed/rangefinder-cutout-clean.png"
+                            alt="Rangefinder V4"
+                            width="1266"
+                            height="1243"
+                        >
+                    </a>
+                    <div class="card-body">
+                        <p class="label">Featured PCB Platter</p>
+                        <h3>Rangefinder V4</h3>
+                        <p class="description">An updated trilateration transponder flight PCB built for better reliability and fault-protection.</p>
+                        <ul class="tags">
+                            <li>PCB Design</li>
+                            <li>RF Circuitry</li>
+                            <li>Power Management</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card yellow">
+                    <a class="card-image" href="menu.html#tether">
+                        <img
+                            class="rellax"
+                            data-rellax-speed="1.5"
+                            data-rellax-xs-speed="0.6"
+                            data-rellax-mobile-speed="0.6"
+                            src="img/processed/tether-cutout-solid.png"
+                            alt="Tether blender rendering"
+                            width="756"
+                            height="2079"
+                        >
+                    </a>
+                    <div class="card-body">
+                        <p class="label">Robotic Main Course</p>
+                        <h3>Tether</h3>
+                        <p class="description">A symmetrical unconstrained Canadarm2-inspired robotic arm with 7 degrees of freedom.</p>
+                        <ul class="tags">
+                            <li>Link Layer Protocols</li>
+                            <li>Power</li>
+                            <li>Harnessing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card green">
+                    <a class="card-image" href="menu.html#solace">
+                        <img
+                            class="rellax"
+                            data-rellax-speed="1.35"
+                            data-rellax-xs-speed="0.6"
+                            data-rellax-mobile-speed="0.6"
+                            src="img/processed/solace-cutout.png"
+                            alt="SOLACE prototype"
+                            width="963"
+                            height="1632"
+                        >
+                    </a>
+                    <div class="card-body">
+                        <p class="label">Prototype Side</p>
+                        <h3>SOLACE</h3>
+                        <p class="description">A solar-tracking canopy prototype designed to optimize energy capture and shade.</p>
+                        <ul class="tags">
+                            <li>IoT</li>
+                            <li>Rapid Prototyping</li>
+                            <li>Sustainability</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="button" href="menu.html">Browse the full menu →</a>
+            </div>
+        </div>
+
+        <div class="about">
+
+            <div class="about-content container">
+                <div class="chef">
+                <div class="about-title">
+                    <div class="rellax hat" data-rellax-speed="0.8" data-rellax-percentage="0.5" data-rellax-min="-30" data-rellax-max="30">
+                        <img src="img/decor/chef-hat-outlined.png" alt="chef hat" width="1254" height="1254">
+                    </div>
+                    <div class="chef-text">Meet<br>the<br>chef</div>
+                </div>
+                </div>
+                <div class="headshot-column">
+                <div class="headshot">
+                    <img src="img/linkedin%20pfp.JPG" alt="Iris Ye headshot" width="3263" height="3264">
+                </div>
+
+                </div>
+
+                <!-- Rellax moves the wrapper; the card keeps its slight rotation. -->
+                <div class="rellax" data-rellax-speed="0.8" data-rellax-xs-speed="0.4" data-rellax-mobile-speed="0.4" data-rellax-percentage="0.5" data-rellax-min="-24" data-rellax-max="24">
+                <div class="about-card">
+                    <p class="label">Behind the apron</p>
+                    <h2 id="about-title">Craft, Precision, and a lot of Curiosity</h2>
+                    <p>
+                        I love turning ideas and goals into tangible things.
+                        In my kitchen, I work with PCBs, robotics, embedded systems, and lots and lots of iteration ;).
+                    </p>
+                    <a class="text-link" href="about.html">About Iris' kitchen →</a>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout container">
+            <p>Hungry for the details?</p>
+            <a href="menu.html">Read the recipes behind the builds ↗</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-logo" href="index.html">3v3</a>
+        <p>Iris Ye — Engineering Portfolio</p>
+        <nav>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+        </nav>
+    </footer>
+
+    <script src="js/rellax.min.js"></script>
+    <script>
+        if (window.Rellax && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            new Rellax('.rellax');
+        }
+    </script>
 </body>
 </html>

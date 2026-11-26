@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Iris Ye, a USC Electrical and Computer Engineering student working on all things ECE.">
+    <title>About the Chef | 3v3</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .page-title .label {
+            color: var(--tomato-dark);
+        }
+
+        .page {
+            padding-top: 208px;
+            padding-bottom: 80px;
+        }
+
+        .page-title {
+            margin-bottom: 48px;
+        }
+
+        .page-title h1 {
+            margin-bottom: 0;
+            color: var(--forest-dark);
+            font-size: clamp(3.5rem, 7vw, 6rem);
+            letter-spacing: -0.055em;
+        }
+
+        .page-title em {
+            color: var(--tomato-dark);
+        }
+
+        .bio {
+            display: flex;
+            gap: 64px;
+            align-items: center;
+            margin-bottom: 64px;
+        }
+
+        .portrait-column {
+            flex: 0.8 1 0;
+            min-width: 0;
+        }
+        .bio-copy {
+            flex: 1.4 1 0;
+            min-width: 0;
+            margin-top: -30px; /*just enough to fit everything*/
+        }
+        .pair > .panel {
+            flex: 1;
+            min-width: 0;
+        }
+        .portrait {
+            position: relative;
+            max-width: 300px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* square image + 50% corners = circle */
+        .portrait-photo {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .portrait .label {
+            margin-top: 10px;
+            text-align: center;
+            color: var(--coffee);
+        }
+
+        /* positioned from the portrait, so the hat travels with it */
+        .portrait-hat {
+            position: absolute;
+            top: -64px;
+            left: -12px;
+            width: 132px;
+            pointer-events: none;
+        }
+
+        .portrait-hat img {
+            width: 100%;
+            height: auto;
+            transform: rotate(-12deg);
+            filter: drop-shadow(2px 2px 0 var(--white)) drop-shadow(-2px -2px 0 var(--white))
+                drop-shadow(0 8px 6px rgba(40, 25, 15, 0.25));
+        }
+
+        .bio-copy h2,
+        .panel h2,
+        .learning h2 {
+            font-size: clamp(2rem, 3.5vw, 3.3rem);
+            color: var(--forest-dark);
+            letter-spacing: -0.035em;
+            margin-bottom: 24px;
+        }
+
+        .education {
+            padding-top: 24px;
+            border-top: 1px solid var(--coffee);
+            font-size: 0.75rem;
+        }
+
+        .education strong {
+            font-size: 0.9rem;
+        }
+
+        /* skills and tools side by side... one column on mobile */
+        .pair {
+            display: flex;
+            gap: 32px;
+        }
+
+        .panel {
+            padding: 36px;
+            border: 2px solid var(--coffee);
+            border-radius: var(--radius-medium);
+            background: var(--cream-light);
+        }
+
+        .pantry {
+            background: var(--sage);
+        }
+
+        .equipment {
+            background: #f8df91;
+        }
+
+        .panel h3 {
+            margin: 28px 0 12px;
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .learning p {
+            max-width: 740px;
+        }
+
+        .learning.panel {
+            margin-top: 40px;
+            margin-bottom: 40px;
+            padding: 36px;
+        }
+
+        .learning .tags {
+            margin-top: 24px;
+        }
+
+        /* keep the contact links on their own lines */
+        .contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            font-family: var(--font-ui);
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .contact a {
+            color: var(--tomato-dark);
+            text-underline-offset: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                padding-top: 184px;
+                padding-bottom: 48px;
+            }
+
+            .page-title {
+                margin-bottom: 72px;
+            }
+
+            .bio,
+            .pair {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 24px;
+            }
+
+            .portrait {
+                max-width: 240px;
+            }
+
+            /* The intro follows the portrait on mobile, so it needs no upward offset. */
+            .bio-copy {
+                margin-top: 0;
+            }
+
+            .panel,
+            .learning.panel {
+                padding: 24px;
+            }
+
+            .portrait-column,
+            .bio-copy,
+            .pair > .panel {
+                flex: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed decorative layer... navbar is stacked above it. -->
+    <img
+        class="awning"
+        src="img/decor/watercolor-cafe-awning.png"
+        alt="awning"
+        width="2172"
+        height="724"
+    >
+
+    <header class="header">
+        <a class="brand" href="index.html">
+            <div class="logo">3v3</div>
+            <div class="tagline">Hardware, freshly made</div>
+        </a>
+
+        <div class="menu">
+            <input class="menu-toggle" type="checkbox" id="navbar-toggle">
+            <label class="menu-button" for="navbar-toggle" title="Toggle navigation"></label>
+            <div id="navbar">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a id="current" href="about.html">About the Chef</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page container">
+        <div class="page-title">
+            <p class="label">Behind the apron</p>
+            <h1>About the <em>Chef.</em></h1>
+        </div>
+        <div class="bio">
+            <div class="portrait-column">
+            <div class="portrait">
+                <div class="rellax portrait-hat" data-rellax-speed="0.6" data-rellax-xs-speed="0.3" data-rellax-mobile-speed="0.3" data-rellax-percentage="0.5" data-rellax-min="-16" data-rellax-max="16">
+                    <img src="img/decor/chef-hat-outlined.png" alt="chef hat" width="1254" height="1254">
+                </div>
+                <img class="portrait-photo" src="img/linkedin%20pfp.JPG" alt="Iris Ye headshot" width="3263" height="3264">
+                <p class="label">Iris Ye / Los Angeles, CA</p>
+            </div>
+            </div>
+            <div class="bio-copy">
+                <h2>Hi, I'm Iris~</h2>
+                <p>I'm an Electrical and Computer Engineering student at USC. I love turning ideas into things I can actually build, wire up, and make move, and usually that means PCBs, robots, distributed and embedded systems, and a lot of debugging.</p>
+                <p>Between RPL, Terra Labs, robotics locomotion, and just fun side quests, there's always something on my workbench. Sometimes it works. Sometimes it needs another revision. Either way, I'm probably already thinking about what to try next ;).</p>
+                <p class="education"><strong>USC · B.S. Electrical and Computer Engineering</strong><br>Expected May 2029 · Merit Scholar · Dean's List Scholar · Grand Challenges Scholars Program</p>
+                <a class="text-link" href="menu.html">See the workbench →</a>
+            </div>
+        </div>
+
+        <div class="pair">
+            <div class="panel pantry">
+                <p class="label">Pantry staples / skills</p>
+                <h2>The Ingredients</h2>
+                <h3>Code &amp; logic</h3>
+                <p>C/C++, Python, MATLAB, Verilog/SystemVerilog, HTML/CSS/JavaScript, Jinja, and SQL.</p>
+                <h3>Hardware &amp; integration</h3>
+                <p>PCB design and assembly, fine-pitch soldering, wire harnessing, spot welding, and getting electronics to work as part of a bigger system.</p>
+                <h3>Robotics &amp; experiments</h3>
+                <p>CAN communications, embedded drivers, robot integration, controlled locomotion experiments, and motion-capture data analysis.</p>
+            </div>
+            <div class="panel equipment">
+                <p class="label">Kitchen equipment / tools</p>
+                <h2>The Utensils</h2>
+                <h3>On the electronics bench</h3>
+                <p>Altium Designer, LTspice, oscilloscopes, and logic analyzers.</p>
+                <h3>For the physical build</h3>
+                <p>Fusion 360 and Onshape, form the CAD that fits everything together.</p>
+                <h3>On my computer</h3>
+                <p>Git, Linux, Vim, ROS 2, MuJoCo, and MATLAB. Different tools for different parts of the recipe.</p>
+            </div>
+        </div>
+
+        <div class="learning panel">
+            <p class="label">New recipes / currently learning</p>
+            <h2>Still on the shopping list.</h2>
+            <p>CUDA, UVM, and Tcl are next to learn from the cookbooks. I'm also heading into Digital Circuits and Electromagnetics for Engineering Systems next semester, so there's plenty to keep cooking.</p>
+            <ul class="tags"><li>CUDA</li><li>UVM</li><li>Tcl</li><li>Digital circuits</li><li>Electromagnetics</li></ul>
+        </div>
+
+        <div class="pair">
+            <div class="panel">
+                <p class="label">Full catalogue / resume</p>
+                <h2>The longer story</h2>
+                <p>My experience, education, and tools in one place. For the projects and the process behind them, the menu has a little more elaboration.</p>
+                <a class="button" href="files/Resume_Iris_Ye_F26.pdf">Read my resume · PDF ↗</a>
+            </div>
+            <div class="panel">
+                <p class="label">Reservations / contact</p>
+                <h2>Pull up a chair</h2>
+                <p>Want to chat about hardware, robotics, or anything scrappy building?</p>
+                <div class="contact">
+                    <a href="mailto:irisyeiran@gmail.com">Email ↗</a>
+                    <a href="https://www.linkedin.com/in/iris-liu-ye/">LinkedIn ↗</a>
+                    <a href="https://github.com/IrisYe-302">GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <a class="footer-logo" href="index.html">3v3</a>
+        <p>Iris Ye — Engineering Portfolio</p>
+        <nav>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+        </nav>
+    </footer>
+
+    <!-- Rellax -->
+    <script src="js/rellax.min.js"></script>
+    <script>
+        if (window.Rellax && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            new Rellax('.rellax');
+        }
+    </script>
+</body>
+</html>

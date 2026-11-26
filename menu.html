@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hardware, robotics, and embedded projects by Iris Ye. Browse the menu and build notes.">
+    <title>Menu | 3v3</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .menu-banner {
+            min-height: 620px;
+        }
+
+        .menu-banner .banner-content {
+            padding-top: 300px;
+            padding-bottom: 64px;
+        }
+
+        .menu-banner h1 {
+            max-width: none;
+        }
+
+        .menu-page {
+            padding-top: 32px;
+        }
+
+        .menu-index {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
+            padding: 24px 0;
+            border-bottom: 2px solid var(--coffee); /* var for custom variables */
+            font-family: var(--font-caps);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .menu-index a {
+            color: var(--forest-dark);
+            text-decoration: none;
+        }
+
+        .menu-index a:hover {
+            color: var(--tomato-dark);
+        }
+
+        .course {
+            padding-top: 64px;
+            scroll-margin-top: 290px;
+        }
+
+        .course-title {
+            margin-bottom: 28px;
+            max-width: 620px;
+        }
+
+        .course-title .label {
+            color: var(--tomato-dark);
+        }
+
+        .course-title h2 {
+            margin-bottom: 20px;
+            color: var(--forest-dark);
+            font-size: clamp(3rem, 6vw, 5rem);
+            letter-spacing: -0.05em;
+        }
+
+        .dish {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            padding: 32px;
+            border: 2px solid var(--coffee);
+            border-radius: var(--radius-medium);
+            background: var(--cream-light);
+            scroll-margin-top: 290px;
+        }
+
+        .dish > .dish-image,
+        .dish > .dish-video {
+            flex: 0.8 1 0;
+            min-width: 0;
+        }
+        .dish-copy {
+            flex: 1.4 1 0;
+        }
+        .dish-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border-radius: var(--radius-small);
+            background: var(--matcha-light);
+            overflow: hidden;
+        }
+
+        .dish-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* lets the text column shrink instead of pushing the card wider */
+        .dish-copy {
+            min-width: 0;
+        }
+
+        .dish h3 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            margin-bottom: 16px;
+            color: var(--forest-dark);
+        }
+        .status {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            color: var(--coffee);
+        }
+        .status {
+            font-weight: 800;
+        }
+        .placeholder {
+            text-align: center;
+            color: var(--forest-dark);
+            font-family: var(--font-ui);
+            padding: 24px;
+        }
+
+        .recipe {
+            position: relative;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--paper-line);
+        }
+
+        /* checkbox remembers open/closed of the accordian... CSS does the showing nhiding */
+        .recipe-toggle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        .recipe label {
+            display: block;
+            cursor: pointer;
+            color: var(--tomato-dark);
+            font-family: var(--font-ui);
+            font-weight: 800;
+        }
+
+        .recipe label::before {
+            content: "▸";
+            display: inline-block;
+            width: 1em;
+        }
+
+        .recipe-content {
+            display: none;
+            margin-top: 16px;
+        }
+
+        .recipe-toggle:checked ~ label::before {
+            content: "▾";
+        }
+
+        .recipe-toggle:checked ~ .recipe-content {
+            display: block;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px; /* spacing used for flexbox */
+        }
+
+        @media (max-width: 768px) {
+            .menu-banner {
+                min-height: 560px;
+            }
+            .menu-banner .banner-content {
+                padding-top: 264px;
+                padding-bottom: 48px;
+            }
+            .menu-banner h1 {
+                font-size: clamp(3rem, 12vw, 5rem);
+            }
+            .menu-index {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .course {
+                padding-top: 48px;
+                scroll-margin-top: 240px;
+            }
+            .dish {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 24px;
+                padding: 24px;
+                scroll-margin-top: 240px;
+            }
+            .dish-image {
+                max-width: 420px;
+                align-self: center;
+            }
+        }
+
+        /* modify image to have Jetson board in view as the Menu banner changes width. */
+        .menu-banner .banner-photo {
+            object-position: center 52%;
+        }
+        /* White edges follow transparent project images, matching the home-page cutouts. */
+        .dish img.cutout {   /* No space between attributes selected means AND*/
+            background: transparent;
+            filter: drop-shadow(2px 0 0 white) drop-shadow(-2px 0 0 white)
+                drop-shadow(0 2px 0 white) drop-shadow(0 -2px 0 white)
+                drop-shadow(0 8px 6px rgba(40, 25, 15, 0.25));
+        }
+
+        /* native embedded video players*/
+        .dish-video {
+            min-width: 0;
+        }
+
+        .dish-video iframe {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: var(--radius-small);
+            margin-bottom: 12px;
+        }
+
+        .recipe .diagram,
+        .recipe video {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-bottom: 16px;
+            border-radius: var(--radius-small);
+        }
+
+        .box {
+            background-color: white;
+            border: 2px solid #706755;
+            overflow: hidden;
+            position: relative;
+        }
+        /* for proper sizing and fitting */
+        .box img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            visibility: hidden;
+        }
+        /* same hover trick as assignment 06 */
+        .box:hover .overlay {
+            visibility: visible;
+        }
+        /* matching frames within each gallery */
+        .gallery .box {
+            width: 280px;
+            max-width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-small);
+        }
+        .gallery .box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* keep every label visible on technical images */
+        .gallery .technical img {
+            object-fit: contain;
+            background: white;
+        }
+        #rangefinder .gallery .box {
+            flex: 1 1 45%;
+            min-width: 0;
+        }
+        #rangefinder .gallery .board img,
+        #rf-board .gallery img,
+        #geiger .gallery .board img {
+            background: #c8c8c8;
+        }
+        #glyph .gallery .box {
+            aspect-ratio: 3 / 4;
+        }
+        .gallery.plots .box {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+        }
+        .box.diagram img {
+            height: auto;
+        }
+        @media (max-width: 768px) {
+            .dish > .dish-image,
+            .dish > .dish-video,
+            .dish-copy {
+                flex: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed decorative layer... navbar is stacked above it. -->
+    <img
+        class="awning"
+        src="img/decor/watercolor-cafe-awning.png"
+        alt="awning"
+        width="2172"
+        height="724"
+    >
+
+    <header class="header">
+        <a class="brand" href="index.html">
+            <div class="logo">3v3</div>
+            <div class="tagline">Hardware, freshly made</div>
+        </a>
+
+        <div class="menu">
+            <input class="menu-toggle" type="checkbox" id="navbar-toggle">
+            <label class="menu-button" for="navbar-toggle" title="Toggle navigation"></label>
+            <div id="navbar">
+                <a href="index.html">Home</a>
+                <a id="current" href="menu.html">Menu</a>
+                <a href="about.html">About the Chef</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="banner menu-banner">
+            <img class="banner-photo" src="img/glyph-jetson-banner.jpg" alt="NVIDIA Jetson on Glyph" width="1152" height="1536">
+            <div class="shade"></div>
+            <div class="banner-content container">
+                <p class="label">From sketch to system</p>
+                <h1><em>Menu.</em></h1>
+                <p class="intro">A little hardware, a little code, and lots of iteration. Pick a dish and peek at the recipe behind it~</p>
+            </div>
+        </div>
+        <div class="container menu-page">
+            <div class="menu-index">
+                <a href="#specials">Specials/current builds</a>
+                <a href="#entrees">Entrees/hackathons</a>
+                <a href="#mains">Mains/bigger projects</a>
+                <a href="#sides">Sides/smaller builds</a>
+            </div>
+
+            <div class="course" id="specials">
+                <div class="course-title">
+                    <p class="label">On the bench</p>
+                    <h2>Specials</h2>
+                    <p>Current builds and featured hardware. Still cooking, still learning.</p>
+                </div>
+                <div class="dish" id="rangefinder">
+                    <div class="dish-image"><img class="cutout" src="img/processed/rangefinder-cutout-clean.png" alt="Rangefinder V4 rendering" width="1266" height="1243"></div>
+                    <div class="dish-copy">
+                        <p class="label">Featured PCB platter</p>
+                        <h3>Rangefinder V4</h3>
+                        <p class="status">Awaiting Production</p>
+                        <p>A trilateration transponder flight PCB from my avionics work at USC Rocket Propulsion Laboratory. I redesigned the entire RF frontend, added USB-C power for bench testing, and reworked the power protection and board layout.</p>
+                        <ul class="tags"><li>PCB design</li><li>RF Circuitry</li><li>USB-C power</li><li>Power protection</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-rangefinder">
+                            <label for="recipe-rangefinder">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>A new RF frontend:</strong> I redid the entire frontend, replacing the previous power amplifier with the Guerilla amplifier and shrinking the RF components to 0402 packages.</p>
+                                <p><strong>Power on the bench:</strong> I added USB-C power for testing and ideal-diode ORing for reverse-polarity protection between the backup power lines.</p>
+                                <p><strong>The layout details:</strong> I designed an RF cap border and impedance-matched the traces. The layout also uses multiple power polygons and via stitching throughout the board.</p>
+                                <p><strong>Still to do:</strong> Testing with full system along with new groundstations + helical antennas, and document/measured/tune performance results.</p>
+                                <div class="gallery">
+                                    <div class="box technical board">
+                                        <img src="img/rangefinder-before-redesign.png" alt="What I started with: Rangefinder V3" width="1240" height="1184">
+                                        <div class="overlay">What I started with: Rangefinder V3</div>
+                                    </div>
+
+                                    <div class="box technical board">
+                                        <img src="img/rangefinderupdatedpcb.png" alt="Rangefinder V4 PCB layout" width="1228" height="1206">
+                                        <div class="overlay">Rangefinder V4 PCB layout</div>
+                                    </div>
+                                    <div class="box technical">
+                                        <img src="img/rangefinderCAN.png" alt="Rangefinder CAN circuit design" width="2002" height="1324">
+                                        <div class="overlay">Rangefinder CAN circuit design</div>
+                                    </div>
+                                    <div class="box technical">
+                                        <img src="img/rangefinderUSBPD.png" alt="Rangefinder USB power delivery circuit design" width="2004" height="1322">
+                                        <div class="overlay">Rangefinder USB power delivery circuit design</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="tether">
+                    <div class="dish-image"><img class="cutout" src="img/tether-urdf-original.png" alt="New Tether URDF render" width="338" height="473"></div>
+                    <div class="dish-copy">
+                        <p class="label">Robotic main course</p>
+                        <h3>Tether</h3>
+                        <p class="status">In development</p>
+                        <p>A symmetrical, unconstrained, Canadarm2-inspired robotic arm with seven degrees of freedom. At Terra Labs, I work on the electrical and communications architecture that ties it together.</p>
+                        <ul class="tags"><li>CAN bus</li><li>ESP-NOW</li><li>Power</li><li>Harnessing</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-tether">
+                            <label for="recipe-tether">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>My ingredients:</strong> Distributed LiPo power, CAN bus control, and a hybrid ESP-NOW/server-client network coordinating three wireless nodes.</p><p><strong>Next on this page:</strong> Wiring decisions, the communication flow, and what changed between iterations. Detailed build notes coming soon.</p>
+                                <div class="box diagram">
+                                        <img src="img/tether-electrical-architecture.png" alt="Tether electrical architecture: three independently powered wireless modules, with battery power, step-down conversion, CAN motor control, and an end harness diagram" width="1790" height="1014">
+                                        <div class="overlay">Tether electrical architecture: three independently powered wireless modules, with battery power, step-down conversion, CAN motor control, and an end harness diagram</div>
+                                    </div>
+                                <p><strong>RL simulation · 2× speed:</strong></p>
+                                <video controls playsinline preload="metadata" width="1920" height="1172">
+                                    <source src="video/tether-rl-simulation-2x.mp4" type="video/mp4">
+                                    <a href="video/tether-rl-simulation-2x.mp4">Watch the Tether RL simulation at 2× speed</a>
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="course" id="entrees">
+                <div class="course-title">
+                    <p class="label">A short sprint in the kitchen</p>
+                    <h2>Entrees</h2>
+                    <p>Hackathon builds: a place for the quick experiments and the stories behind them.</p>
+                </div>
+                <div class="dish" id="solace">
+                    <div class="dish-image"><img class="cutout" src="img/processed/solace-cutout.png" alt="Upright SOLACE solar-tracking prototype" width="963" height="1632"></div>
+                    <div class="dish-copy">
+                        <p class="label">Sunflower-inspired special</p>
+                        <h3>SOLACE</h3>
+                        <p class="status">HackIoT · Second place</p>
+                        <p>A canopy that follows the sun and turns on cooling when someone needs it. For HackIoT, my team built SOLACE to explore responsive shade for hot sidewalks and bus stops. I worked across the architecture, CAD, control logic, and ESP-to-dashboard pipeline.</p>
+                        <ul class="tags"><li>ESP32-S3</li><li>Sensors</li><li>Servo control</li><li>HTTP</li><li>CAD</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-solace">
+                            <label for="recipe-solace">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The ingredients:</strong> Six photoresistors sense light direction, two servos steer the canopy, and temperature and ultrasonic sensors decide when the fan should run. An ESP32-S3 coordinates tracking, holding position, cooling, and a safe state locally.</p>
+                                <p><strong>Beyond the canopy:</strong> Our dashboard takes HTTP sensor readings and turns them into a live heat map. A network of nodes for heat-aware navigation is the longer-term idea, rather than something we deployed across the city.</p>
+                                <p><strong>The messy part:</strong> The block diagram was much tidier than the breadboard ;). We switched from an uncooperative ESP32-WROOM to an S3, repaired snapped servo wires, and isolated shorts between exposed resistor leads. Testing each component separately was what finally brought the system together.</p>
+                                <p><strong>At the table:</strong> Built with Audrey Lau, Coco Lu, and Mingfei Chen. SOLACE took second place at IEEE at USC&#x27;s HackIoT.</p>
+                                <div class="gallery">
+                                <div class="box">
+                                        <img src="img/SOLACEwiring.JPG" alt="Wiring inside SOLACE" width="4032" height="3024">
+                                        <div class="overlay">Wiring inside SOLACE</div>
+                                    </div>
+                            </div>
+                                <ul>
+                                    <li><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7521680972581363712/">Read the build story ↗</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="trashscelator">
+                    <div class="dish-image"><img class="cutout" src="img/trashscelator-cutout.png" alt="Trashscelator paddle-chain mechanism and ultrasonic sensor" width="1269" height="1240"></div>
+                    <div class="dish-copy">
+                        <p class="label">Escalator for trash</p>
+                        <h3>Trashscelator</h3>
+                        <p class="status">GCSP Makeathon prototype</p>
+                        <p>A canal cleanup concept built in just under 24 hours: guide floating waste to the bank, lift it with a chain of paddles, and tip it into a collection bin. I stepped outside my usual electronics work to design and 3D-print the mechanism, then bring it together with Arduino controls.</p>
+                        <ul class="tags"><li>Arduino</li><li>3D printing</li><li>DC motor</li><li>Servo</li><li>Ultrasonic sensing</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-trashscelator">
+                            <label for="recipe-trashscelator">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The recipe:</strong> An angled floating barrier guides debris toward the lift. A servo tips the collected material into a removable bin; an ultrasonic sensor, LEDs, and buzzer indicate when collection is needed. My teammates developed a separate computer-vision sorting concept for downstream facilities.</p>
+                                <p><strong>What worked, what did not:</strong> We integrated sensing, servo actuation, controls, and the mechanical structure. The supplied DC motor could not consistently drive the full paddle train, and the materials-only rule meant we could not swap it out. Torque, friction, and loading became very real design constraints very quickly.</p>
+                                <p><strong>Why this approach:</strong> We focused on a simpler retrofit for rural canals in China, where cost and maintenance matter as much as the mechanism. Built with Anshika Jain and Claire Li at the USC GCSP Makeathon.</p>
+                                <ul>
+                                    <li><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7528985535818682368/">Read the build story ↗</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="wattwise">
+                    <div class="dish-image"><img class="cutout" src="img/wattwise-cutout.png" alt="Wattwise hardware with illuminated appliance LEDs" width="1535" height="1025"></div>
+                    <div class="dish-copy">
+                        <p class="label">Power with priorities</p>
+                        <h3>Wattwise</h3>
+                        <p class="status">Dual Use · Top 20 poster showcase</p>
+                        <p>A home energy-management prototype that decides which loads can wait while protecting critical devices. In 48 hours, we paired a software flexibility map with a local network of ESP32 boards and appliance LEDs that visibly respond to normal operation, grid optimization, and an outage.</p>
+                        <ul class="tags"><li>ESP32-S3</li><li>ESP-NOW</li><li>Wi-Fi SoftAP</li><li>Local API</li><li>Embedded systems</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-wattwise">
+                            <label for="recipe-wattwise">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>My part:</strong> I built and programmed the distributed hardware, wired the breadboards and appliance LEDs, and configured an ESP32-S3 as the Wi-Fi SoftAP and local API host. ESP-NOW carried commands and telemetry between nodes. I also worked on the UI and delivered most of our pitch.</p>
+                                <p><strong>What the demo shows:</strong> Critical loads stay protected, approved standby loads can pause, and flexible appliances can shift timing. During a simulated outage, nonessential loads shed first to extend simulated battery life. The LEDs represent appliances; this was not a deployed home electrical system.</p>
+                                <p><strong>A last-minute ingredient swap:</strong> Our printer produced spaghetti when we needed the power-communications enclosure. We adapted and still got working hardware onto the table. Wattwise reached the top 20 poster showcase out of more than 60 submissions.</p>
+                                <p><strong>At the table:</strong> Built with Steve Lu, Chengwei Ye, and Yuheng Lin for the Base Power Company track at Dual Use / Innovate LA.</p>
+                                <ul>
+                                    <li><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7520869591917588480/">Read the build story ↗</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="flowwatch">
+                    <div class="dish-image"><img class="cutout" src="img/flowwatch-cutout.png" alt="FlowWatch enclosure with breadboard, warning LEDs and wiring" width="1410" height="1116"></div>
+                    <div class="dish-copy">
+                        <p class="label">Warning before the flood</p>
+                        <h3>FlowWatch</h3>
+                        <p class="status">GCSP Makeathon · Second place</p>
+                        <p>My first makeathon: a low-cost drainpipe water-level monitor built around an Arduino, an ultrasonic sensor, and four LED warning states. Our team designed the prototype around flooding in Nairobi, Kenya, and took second place at the GCSP Makeathon.</p>
+                        <ul class="tags"><li>Arduino</li><li>HC-SR04</li><li>Sensor processing</li><li>LED alerts</li><li>Enclosure design</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-flowwatch">
+                            <label for="recipe-flowwatch">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The recipe:</strong> An HC-SR04 points down from the pipe ceiling and measures the distance to the water using echo travel time. The firmware converts that distance into four configurable warning ranges, shown by blue, green, yellow, and red LEDs.</p>
+                                <p><strong>My part:</strong> I worked on the Arduino sensing and alert logic, adjusted the sensor-LED circuit, and built the enclosure. The electronics sit above the downward-facing sensor, with a side window so the LEDs stay visible. I also explained the technical design during our prototype demonstration.</p>
+                                <p><strong>Room to adapt:</strong> Thresholds can be calibrated for different pipe sizes. External warning displays and alternative power sources are possible extensions; the demonstrated build was the sensor-and-LED prototype.</p>
+                                <p><strong>At the table:</strong> Built with Sohana Singh, Samuel Street, Jeremy Yu, Kaitlyn Ooi, and Rayann Bashawati.</p>
+                                <ul>
+                                    <li><a class="text-link" href="https://github.com/IrisYe-302/FlowWatch">View the code ↗</a></li>
+                                    <li><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7389504815124492288/">Read the build story ↗</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="kinetix">
+                    <div class="dish-video">
+                        <iframe src="https://www.youtube-nocookie.com/embed/t9MFR974tN4" title="Kinetix video demo" width="560" height="315" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                        <a class="text-link" href="https://www.youtube.com/watch?v=t9MFR974tN4">Watch on YouTube ↗</a>
+                    </div>
+                    <div class="dish-copy">
+                        <p class="label">A little movement on the menu</p>
+                        <h3>Kinetix</h3>
+                        <p class="status">AthenaHacks build</p>
+                        <p>A movement coach that watches how you move, tracks your joints, and gives feedback on your form. My team built Kinetix at AthenaHacks, using live camera input or recorded video to turn pose analysis into coaching.</p>
+                        <ul class="tags"><li>MediaPipe</li><li>Gemini</li><li>ElevenLabs</li><li>Supabase</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-kinetix">
+                            <label for="recipe-kinetix">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The recipe:</strong> MediaPipe tracks body joints, and joint angles and movement rules help evaluate form. Gemini powers coaching feedback, ElevenLabs gives it a voice, and Supabase stores profiles and performance tracking.</p><p><strong>After workings:</strong> The voice integration was not working at submission. I kept working on it afterward, and hearing the coach finally respond out loud made the whole experience click.</p>
+                                <a class="text-link" href="https://github.com/IrisYe-302/kinetix">View the code ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="course" id="mains">
+                <div class="course-title">
+                    <p class="label">More than a quick bite</p>
+                    <h2>Mains</h2>
+                    <p>Bigger projects, prototypes, and research. A little more room for the process.</p>
+                </div>
+                <div class="dish" id="rf-board">
+                    <div class="dish-image"><img class="cutout" src="img/rf-board-cutout.png" alt="Radio evaluation board 3D render" width="1668" height="943"></div>
+                    <div class="dish-copy">
+                        <p class="label">A radio tasting plate</p>
+                        <h3>RF evaluation board</h3>
+                        <p class="status">Partially laid up · Awaiting correct radio</p>
+                        <p>A custom RF evaluation PCB for comparing candidate radio modules for USCRPL. Apart from researching the radios and designing the pcb from start to finish, my work also includes embedded drivers that help guide the flight-hardware revision.</p>
+                        <ul class="tags"><li>Embedded drivers</li><li>RF</li><li>Hardware evaluation</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-rf-board">
+                            <label for="recipe-rf-board">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The idea:</strong> Give candidate radio modules a place to be evaluated before making hard decisions.</p><p><strong>On the bench:</strong> The board is partially assembled. One of the radios was ordered incorrectly, and we are waiting for the replacement radios to arrive. The photos below show the PCB layout and current assembly. Radio comparison results are still to come.</p>
+
+                                <div class="gallery">
+                                    <div class="box technical">
+                                        <img src="img/rf-board-layout.png" alt="Radio development board PCB layout" width="2124" height="968">
+                                        <div class="overlay">Radio development board PCB layout</div>
+                                    </div>
+                                    <div class="box">
+                                        <img src="img/rf-board-partial-assembly.jpg" alt="Partially assembled radio development board, awaiting replacement radios" width="4032" height="3024">
+                                        <div class="overlay">Partially assembled radio development board, awaiting replacement radios</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="soft-spine">
+                    <div class="dish-image"><img class="cutout" src="img/soft-spine-cutout.png" alt="Soft-spine quadruped with curved legs and motion-capture markers" width="1568" height="1003"></div>
+                    <div class="dish-copy">
+                        <p class="label">From the research kitchen</p>
+                        <h3>Soft-spine quadruped</h3>
+                        <p class="status">Summer Research</p>
+                        <p>What changes when a robot bends its spine as it walks? I worked with single, double, and reinforced spine designs, using motion capture and MATLAB to study how spine structure and leg timing affect movement on rigid ground and sand.</p>
+                        <ul class="tags"><li>Robot locomotion</li><li>Arduino</li><li>CAD</li><li>MATLAB</li><li>OptiTrack</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-soft-spine">
+                            <label for="recipe-soft-spine">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>Three spine designs:</strong> I worked with single, double, and reinforced spines connecting the front and rear body segments. The project explored both the mechanical design and how spine bending coordinates with the legs, rather than treating the spine as one fixed configuration.</p>
+                                <p><strong>From motion to data:</strong> I used OptiTrack recordings and MATLAB to align trials at movement onset, track displacement, detect strides, and compare average step length across coordination patterns. The experiments included rigid-ground and sand trials.</p>
+                                <p><strong>What the plots show:</strong> Spine design and timing both matter. The single- and double-spine sand trials showed different step-length patterns from the reinforced-spine trials. For the reinforced spine, the constructive coordination condition produced the largest average step length among the tested sand conditions. One timing rule does not describe every spine configuration.</p>
+                                <p><strong>Future papers:</strong> The reported experimental results are established findings from this study. Questions about sinkage, leg drag, weight distribution, and refining the step-prediction model are directions for follow-up papers.</p>
+                                <ul>
+                                    <li><a class="text-link" href="https://docs.google.com/presentation/d/1jWkIijLReN_QmmOIAdt4KETu2lQFzadbrqrMdgoEQrg/edit">Explore the research slides ↗</a></li>
+                                </ul>
+
+                                <div class="gallery plots">
+                                    
+                                        <div class="box technical">
+                                        <img src="img/soft-spine-single-sand-step-length.png" alt="MATLAB plot: Single-spine sand trials: average step length by coordination condition." width="1218" height="555">
+                                        <div class="overlay">MATLAB plot: Single-spine sand trials: average step length by coordination condition.</div>
+                                    </div>
+
+                                        <div class="box technical">
+                                        <img src="img/soft-spine-double-sand-step-length.png" alt="MATLAB plot: Double-spine sand trials: average step length by coordination condition." width="1218" height="555">
+                                        <div class="overlay">MATLAB plot: Double-spine sand trials: average step length by coordination condition.</div>
+                                    </div>
+
+                                        <div class="box technical">
+                                        <img src="img/soft-spine-reinforced-sand-step-length.png" alt="MATLAB plot: Reinforced-spine sand trials: average step length by coordination condition." width="1280" height="566">
+                                        <div class="overlay">MATLAB plot: Reinforced-spine sand trials: average step length by coordination condition.</div>
+                                    </div>
+
+                                        <div class="box technical">
+                                        <img src="img/soft-spine-rigid-ground-displacement.png" alt="MATLAB plot: Rigid-ground rear displacement over time across coordination conditions and repeated trials." width="1217" height="840">
+                                        <div class="overlay">MATLAB plot: Rigid-ground rear displacement over time across coordination conditions and repeated trials.</div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="piston-robot">
+                    <div class="dish-image"><img class="cutout" src="img/piston-cutout.png" alt="Piston robot with exposed wiring and linear actuator" width="1522" height="1033"></div>
+                    <div class="dish-copy">
+                        <p class="label">From the research kitchen</p>
+                        <h3>Piston robot</h3>
+                        <p class="status">Testing in progress</p>
+                        <p>Can changing a robot's length and shifting its weight help it cross different terrain? I am testing a piston robot that extends its spine with a linear actuator and moves a pendulum-like servo arm to shift its center of mass. The goal is to find which combinations of motion work best on each surface.</p>
+                        <ul class="tags"><li>Robot locomotion</li><li>Linear actuator</li><li>Servo control</li><li>Center of mass</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-piston-robot">
+                            <label for="recipe-piston-robot">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The terrain:</strong> Flat ground and two ridged surfaces, with ridge spacings of 1 cm and 2 cm.</p>
+                                <p><strong>Timing the motion:</strong> I have tested concurrent motion, where the servo and linear actuator move at the same time, and sequential motion, where they move at offset, non-overlapping times.</p>
+                                <p><strong>Which way to lean:</strong> The servo arm tips either forward or backward as the linear actuator extends. In concurrent trials, the motions happen together; in sequential trials, the servo tips before the actuator extends.</p>
+                                <p><strong>How far to swing:</strong> I have also tested servo sweep angles of 90 and 135 degrees. Timing, direction, and sweep angle are parameters for finding effective movement across the different terrains.</p>
+                                <p><strong>Next on the bench:</strong> Build MATLAB models and run further tests to understand the motion and identify the most effective parameter combinations. An optimal configuration has not yet been established.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="memory-cloud">
+                    <div class="dish-image"><div class="placeholder">Photo coming soon</div></div>
+                    <div class="dish-copy">
+                        <p class="label">Memories, made to order / EE250</p>
+                        <h3>Memory Cloud</h3>
+                        <p class="status">Very much in progress</p>
+                        <p>I'm building a shared photo album that can send little thermal prints to connected printers. Pick a photo from your phone, give it a frame or caption, and send a memory somewhere beyond your camera roll. I'm using a Raspberry Pi 4, and this one is still very much on the workbench. Two simulated printers are helping me work through the software before the real printers join in.</p>
+                        <ul class="tags"><li>Raspberry Pi 4</li><li>Python</li><li>SQLite</li><li>Image processing</li><li>Distributed systems</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-memory-cloud">
+                            <label for="recipe-memory-cloud">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>What's working so far:</strong> Accounts, private shared albums, photo uploads, and invitations. I can adjust contrast and dithering, add a frame and caption, and check a black-and-white thermal preview before sending. There's a lot going on behind what should eventually feel like a pretty simple interaction.</p>
+                                <p><strong>Where the debugging comes in:</strong> What happens if a printer goes offline halfway through? Or gets the photo, but never says it printed? I'm working through those cases with persistent queues and print history. Each printer gets its own job, duplicate checks catch accidental repeats, and an uncertain print stays uncertain instead of quietly printing twice.</p>
+                                <p><strong>A little side quest:</strong> “Surprise me” picks an unprinted photo to review. You can try another, change the preview, or cancel. It still waits for your approval before sending anything. Just random selection for now, no AI magic here~</p>
+                                <p><strong>Still cooking:</strong> I'm using the Raspberry Pi 4 as the central server for albums, permissions, image processing, and print jobs. The plan is for an ESP32 to handle device status and the printer connection. Real printer transport, Wi-Fi and display integration, and QR pairing still need work; the status panel currently reports simulated output in the serial console. Plenty left to build, wire up, and debug ;).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="glyph">
+                    <div class="dish-image"><img class="cutout" src="img/glyph-cutout.png" alt="Glyph quadruped robot with led matrix display" width="1086" height="1448"></div>
+                    <div class="dish-copy">
+                        <p class="label">Drinks, served by robot dog</p>
+                        <h3>Glyph</h3>
+                        <p class="status">Terra Labs Sp2026</p>
+                        <p>A quadruped drink-serving robot with an interactive fluid display. I built the robot-side ROS 2 stack on an NVIDIA Jetson, connected it to the Unitree Go2 and dispenser, and created the FastAPI dashboard that links orders to robot behavior. Yes, there are idle dance moves too~</p>
+                        <ul class="tags"><li>ROS 2</li><li>Nav2</li><li>FastAPI</li><li>WebSockets</li><li>UART</li><li>NVIDIA Jetson</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-glyph">
+                            <label for="recipe-glyph">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The robot-side recipe:</strong> A behavior supervisor handles queued goals, arrival, return-to-home, and recovery. Navigation uses Nav2 with an MPPI controller, with SLAM for mapping and AMCL for localization. A UART bridge connects the ESP32 dispenser to ROS topics, including cup detection and dispensing status.</p>
+                                <p><strong>The dashboard:</strong> FastAPI and WebSockets expose live pose, goals, queue state, and dispenser status. The dashboard grew from a debugging tool into the bridge between the ordering UI and the robot. Motion is gated during dispensing, and empty inventory blocks new tasks.</p>
+                                <p><strong>Demo day, honestly:</strong> Glyph served drinks at the showcase, but an overwhelmed local costmap disrupted navigation and prevented delivery from working as intended. Getting the subsystems talking was a major milestone; reliable delivery remained work to do.</p>
+                                <p><strong>At the table:</strong> Built with Shaurya Goel, Siraphop Pitpreecha, Ellie Lin-Stevens, and Sydney Padilla, with Josh Rodriguez as project manager.</p>
+                                <ul>
+                                    <li><a class="text-link" href="https://youtu.be/UoYi11_PdxI">Watch the robot sim demo ↗</a></li>
+                                    <li><a class="text-link" href="https://github.com/IrisYe-302/glyph_ros2_ws">ROS 2 code ↗</a></li>
+                                    <li><a class="text-link" href="https://github.com/IrisYe-302/glyph_web">Dashboard code ↗</a></li>
+                                    <li><a class="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7456535892787318784/">Read the demo-day story ↗</a></li>
+                                </ul>
+
+                                <div class="gallery">
+                                    <div class="box">
+                                        <img src="img/glyph2.jpeg" alt="Glyph at demo day" width="1077" height="1536">
+                                        <div class="overlay">Glyph at demo day</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="course" id="sides">
+                <div class="course-title">
+                    <p class="label">Small board, plenty to unpack</p>
+                    <h2>Sides</h2>
+                    <p>Smaller builds and board experiments from the workbench.</p>
+                </div>
+                <div class="dish" id="geiger">
+                    <div class="dish-image"><img class="cutout" src="img/pcb-ruler-cutout.png" alt="Beta-gamma Geiger counter PCB ruler rendering" width="2172" height="724"></div>
+                    <div class="dish-copy">
+                        <p class="label">A ruler-shaped side</p>
+                        <h3>Geiger counter PCB</h3>
+                        <p class="status">Awaiting Production</p>
+                        <p>A beta-gamma Geiger counter in a ruler-shaped PCB. Here's the board rendering for now; the circuit walkthrough and build notes are still being put together.</p>
+                        <ul class="tags"><li>PCB design</li><li>Hardware</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-geiger">
+                            <label for="recipe-geiger">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>Recipe in progress:</strong> Add the circuit overview, component choices, assembly photos, and test results. This entry is a preview of the board, not a completed test report.</p>
+
+                                <div class="gallery">
+                                    <div class="box technical board">
+                                        <img src="img/pcbrulerpcb.png" alt="Geiger counter PCB layout" width="2262" height="488">
+                                        <div class="overlay">Geiger counter PCB layout</div>
+                                    </div>
+                                    <div class="box technical">
+                                        <img src="img/pcbrulerschematic.png" alt="Geiger counter schematic" width="1860" height="1322">
+                                        <div class="overlay">Geiger counter schematic</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish" id="touchless-music">
+                    <div class="dish-video">
+                        <iframe src="https://www.youtube-nocookie.com/embed/mKYXCRZ2TrQ" title="Touchless Music video demo" width="560" height="315" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                        <a class="text-link" href="https://www.youtube.com/watch?v=mKYXCRZ2TrQ">Watch on YouTube ↗</a>
+                    </div>
+                    <div class="dish-copy">
+                        <p class="label">A side of invisible orchestra</p>
+                        <h3>Touchless Music</h3>
+                        <p class="status">Whimsical Side Stint</p>
+                        <p>An instrument absolutely no one asked for, and one of my favorite side projects. One hand sings like a sock puppet and slides between notes; the other conducts a second harmonizing voice. A little ridiculous? Definitely. That is part of the fun.</p>
+                        <ul class="tags"><li>MediaPipe</li><li>PyTorch</li><li>Arduino</li><li>Ultrasonic sensing</li></ul>
+                        <div class="recipe">
+                            <input class="recipe-toggle" type="checkbox" id="recipe-touchless-music">
+                            <label for="recipe-touchless-music">Read the recipe</label>
+                            <div class="recipe-content">
+                                <p><strong>The recipe:</strong> An open or closed hand gesture controls whether the instrument sings, while distance from an ultrasonic sensor controls pitch. The other hand uses Do Re Mi Fa So La Ti gestures to trigger a second voice.</p><p><strong>Under the hood:</strong> MediaPipe tracks hands, PyTorch models classify hand landmarks, and an Arduino with ultrasonic sensors and buzzers turns those gestures into sound. Most of the iteration was getting the gestures and audio to play nicely together.</p>
+                                <a class="text-link" href="https://github.com/IrisYe-302/Touchless-Music">View the code ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="callout">
+                <p>Who's cooking?</p>
+                <a href="about.html">Meet the chef →</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <a class="footer-logo" href="index.html">3v3</a>
+        <p>Iris Ye — Engineering Portfolio</p>
+        <nav>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+        </nav>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "slide": 1,
+    "file": "soft-spine-robot.png"
+  },
+  {
+    "slide": 14,
+    "file": "soft-spine-rigid-ground-displacement.png"
+  },
+  {
+    "slide": 15,
+    "file": "softspine-17.png"
+  },
+  {
+    "slide": 16,
+    "file": "softspine-18.png"
+  },
+  {
+    "slide": 25,
+    "file": "soft-spine-double-sand-step-length.png"
+  },
+  {
+    "slide": 25,
+    "file": "soft-spine-single-sand-step-length.png"
+  },
+  {
+    "slide": 29,
+    "file": "soft-spine-reinforced-sand-step-length.png"
+  }
+]
